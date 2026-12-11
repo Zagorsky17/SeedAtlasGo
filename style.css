@@ -41,13 +41,6 @@ footer {
   font-weight: 750;
   letter-spacing: -0.8px;
 }
-.mark {
-  background: var(--ink);
-  color: var(--lime);
-  border-radius: 9px;
-  padding: 0 7px;
-  font-size: 23px;
-}
 .offline {
   font: 12px monospace;
   letter-spacing: 0.04em;

@@ -1,25 +1,50 @@
 # Seed Atlas · Атлас ключей
 
-Распакуйте весь архив в папку и откройте `index.html` в браузере. Страница работает локально без подключения к сети. Кнопка RU → EN переключает язык интерфейса. Слова BIP-39 всегда английские.
+[English](README.en.md) · [Скачать приложение](https://raw.githubusercontent.com/Zagorsky17/SeedAtlasGo/main/Seed-Atlas.zip)
 
-1. Выберите слово **first** в примере из CryptoCourse. Сравните его 11 бит с индексом в словаре. Нажмите последнее слово, чтобы увидеть контрольные биты.
-2. Выберите сеть и раскройте адрес в дереве. Сравните пути двух адресов. Для Bitcoin переключите Native SegWit на Legacy и посмотрите, как изменились путь и адрес. Начальная фраза общедоступна. Любой читатель курса может потратить средства с её адресов.
-3. Для личного кошелька нажмите **Создать кошелёк** на доверенном устройстве без посторонних расширений и демонстрации экрана. Проверьте копию архива по SHA-256, полученному от преподавателя по доверенному каналу. На macOS используйте `shasum -a 256 Seed-Atlas.zip`.
-4. Запишите слова по порядку. Если задали дополнительную парольную фразу, сохраните её точно, включая пробелы и регистр. При восстановлении укажите те же слова, парольную фразу, сеть, формат адреса и путь. Перед пополнением проверьте восстановление первого адреса в совместимом кошельке. Для импорта отдельного ключа Bitcoin учитывайте тип адреса. WIF в ветке Taproot содержит исходный ключ до преобразования BIP-86.
-5. Нажмите **Очистить сеанс**. Приложение сбрасывает данные вкладки. JavaScript не гарантирует стирание всех копий из памяти браузера. Бумажная резервная копия остаётся у вас.
+Seed Atlas показывает, как из одной сид-фразы получить ключи и адреса разных криптовалют. В учебном примере можно разобрать каждое слово по битам, переключить сеть и проследить, как меняется адрес при выборе следующего ключа. Генератор и восстановление кошелька работают локально на JavaScript.
 
-## English
+## Запуск
 
-Extract the entire ZIP into one folder and open `index.html` in a browser. Switch to English with **RU → EN**. The app works offline.
+1. Скачайте и полностью распакуйте `Seed-Atlas.zip`. Оставьте `index.html`, скрипт, стили и папку `assets` вместе.
+2. Дважды нажмите `index.html`. В браузере откроется «Атлас ключей» с публичным примером из 15 слов. После распаковки приложение работает без интернета. Переключатель **RU → EN** меняет язык интерфейса. Слова BIP-39 всегда английские.
+3. Для проверки архива на macOS выполните `shasum -a 256 Seed-Atlas.zip` в папке загрузки. Сравните результат с контрольной суммой, полученной от преподавателя по доверенному каналу.
 
-1. Select **first** in the course example to inspect its bits and dictionary index. Select the last word to see the checksum bits. The example is public. Anyone can spend funds sent to its addresses.
-2. Select a network and expand an address to inspect its derivation path and keys. Compare two indices, then compare Bitcoin address types.
-3. For personal funds use **Create wallet** on a trusted device without untrusted extensions or screen sharing. Verify the archive using the SHA-256 received through a trusted channel. On macOS run `shasum -a 256 Seed-Atlas.zip`.
-4. Back up the words in order and the exact optional passphrase, including spaces and capitalization. Restore with the same network, address type and derivation path. Verify the first address in a compatible wallet before funding it. A Bitcoin WIF requires the matching address type. Taproot WIF is the internal private key before the BIP-86 tweak.
-5. **Clear session** resets the page. JavaScript cannot guarantee erasure of every copy from browser memory.
+## Разбор учебной фразы
 
-## Сборка / Build
+Нажмите **first**. Приложение покажет группу из 11 бит `01010111011`, число 699 и строку 700 английского словаря. Индексы слов начинаются с нуля. Нажмите последнее слово. Выделенные пять бит — контрольная сумма для 160 бит исходных случайных данных этой фразы. Раскройте **Двоичный seed**, чтобы увидеть 64 байта, из которых приложение получает ветки ключей.
 
-В исходном проекте / In the source project, run `npm ci`, `npm test`, then `npm run build` (Node.js 22.12+, npm, zip). Результат / Output: `Seed-Atlas.zip`, `Seed-Atlas.zip.sha256`. Included library versions and licenses are listed in `LICENSES.txt`.
+В **Дереве адресов** раскройте строки № 0 и № 1. У Bitcoin Native SegWit их пути заканчиваются на `/0/0` и `/0/1`. Кнопка **Ещё 3 адреса** продолжает ту же ветку. Переключите формат на Legacy и сравните путь первого адреса. Учебная фраза опубликована в курсе. Любой читатель может потратить средства с её учебных адресов.
 
-[Пример автономного генератора / Offline generator reference](https://github.com/iancoleman/bip39) · [BIP-39](https://bips.dev/39/) · [BIP-86](https://bips.dev/86/) · [TRON](https://tronweb.network/docu/docs/API%20List/utils/fromMnemonic) · [Phantom](https://help.phantom.com/articles/12988493966227) · [Sui](https://docs.sui.io/develop/transactions/transaction-auth/auth-overview)
+## Сети и пути
+
+Путь указывает, какой ключ получить из seed. В таблице `i` — номер строки, начиная с нуля. Для восстановления конкретного адреса сохраните полный путь из интерфейса.
+
+| Сеть | Путь | Что показывает приложение |
+| --- | --- | --- |
+| Bitcoin | `m/purpose'/0'/0'/0/i` | Legacy (44), Nested SegWit (49), Native SegWit (84), Taproot (86). Приватный ключ в WIF. Для Taproot это внутренний ключ до преобразования BIP-86. |
+| Ethereum, BNB Smart Chain, Polygon, Base, Arbitrum One, Avalanche C-Chain | `m/44'/60'/0'/0/i` | Один адрес для одного индекса во всех перечисленных сетях. Состояние аккаунта учитывается отдельно в каждой сети. |
+| TRON | `m/44'/195'/0'/0/i` | Адрес в Base58Check начинается с T. |
+| Solana | `m/44'/501'/i'/0'` | Адрес — публичный ключ Ed25519 в Base58. |
+| Sui | `m/44'/784'/i'/0'/0'` | Адрес начинается с 0x, приватный ключ для импорта — с suiprivkey. |
+
+## Создание и восстановление
+
+1. На доверенном устройстве отключите демонстрацию экрана. Нажмите **Создать кошелёк**, выберите 12, 15, 18, 21 или 24 слова и нажмите **Сгенерировать**. Новая фраза создаётся криптографическим генератором браузера.
+2. Нажмите **Показать фразу и разбор** и запишите слова по порядку. Если задали дополнительную парольную фразу BIP-39, сохраните её точно, включая пробелы и регистр. Любое изменение парольной фразы даёт другой кошелёк.
+3. Запишите первый адрес, сеть, формат и путь. Нажмите **Очистить сеанс**, затем **Восстановить**. Введите свои слова и исходную парольную фразу, выберите тот же путь и сравните адрес. Перед пополнением повторите проверку в совместимом кошельке.
+4. После работы очистите сеанс. Приложение сбрасывает данные вкладки. JavaScript не гарантирует удаление всех копий из памяти браузера.
+
+## Сборка из исходников
+
+Разработчику нужны Node.js 22.12 или новее, npm и утилита `zip`. Выполните в корне проекта:
+
+```sh
+npm ci
+npm test
+npm run build
+```
+
+Первая команда устанавливает зафиксированные зависимости, вторая проверяет генерацию и тестовые векторы, третья создаёт `Seed-Atlas.zip` и `Seed-Atlas.zip.sha256`. Сборка на macOS также назначает файлу `index.html` значок Finder и сохраняет его в ZIP для штатной распаковки на Mac. Значок вкладки входит в сборку на всех платформах. Версии библиотек и их лицензии перечислены в `LICENSES.txt`.
+
+[Автономный генератор Ian Coleman](https://github.com/iancoleman/bip39) · [BIP-39](https://bips.dev/39/) · [BIP-86](https://bips.dev/86/) · [TRON](https://tronweb.network/docu/docs/API%20List/utils/fromMnemonic) · [Phantom](https://help.phantom.com/articles/12988493966227) · [Sui](https://docs.sui.io/develop/transactions/transaction-auth/auth-overview)
