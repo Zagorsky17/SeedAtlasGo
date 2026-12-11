@@ -65,7 +65,7 @@ function ethereumAddress(bytes) {
     ).join("")
   );
 }
-export function derive(seed, network, index, purpose = 84) {
+export function derive(seed, network, index, purpose = 84, includePrivateKey = true) {
   if (!Number.isInteger(index) || index < 0 || index >= 2 ** 31)
     throw Error("index");
   if (network === "Solana" || network === "Sui") {
@@ -80,9 +80,11 @@ export function derive(seed, network, index, purpose = 84) {
       address: sol
         ? base58.encode(pub)
         : "0x" + hex(blake2b(tagged(pub), { dkLen: 32 })),
-      privateKey: sol
-        ? base58.encode(concatBytes(key.privateKey, pub))
-        : bech32.encodeFromBytes("suiprivkey", tagged(key.privateKey)),
+      ...(includePrivateKey && {
+        privateKey: sol
+          ? base58.encode(concatBytes(key.privateKey, pub))
+          : bech32.encodeFromBytes("suiprivkey", tagged(key.privateKey)),
+      }),
     };
   }
   const btc = network === "Bitcoin",
@@ -90,8 +92,7 @@ export function derive(seed, network, index, purpose = 84) {
   if (!btc && !tron && !evm.includes(network)) throw Error("network");
   const path = `m/${btc ? purpose : 44}'/${btc ? 0 : tron ? 195 : 60}'/0'/0/${index}`;
   const key = HDKey.fromMasterSeed(seed).derive(path);
-  const pk = key.privateKey,
-    pub = key.publicKey;
+  const pub = key.publicKey;
   if (btc) {
     const formats = {
       44: () => p2pkh(pub),
@@ -104,20 +105,19 @@ export function derive(seed, network, index, purpose = 84) {
       path,
       address: output.address,
       publicKey: hex(pub),
-      privateKey: WIF().encode(pk),
+      ...(includePrivateKey && { privateKey: WIF().encode(key.privateKey) }),
       ...(purpose === 86 && {
         internal: hex(output.tapInternalKey),
         output: hex(output.tweakedPubkey),
       }),
     };
   }
-  const addr = keccak_256(secp256k1.getPublicKey(pk, false).slice(1)).slice(
-    -20,
-  );
+  const uncompressed = secp256k1.Point.fromBytes(pub).toBytes(false);
+  const addr = keccak_256(uncompressed.slice(1)).slice(-20);
   return {
     path,
-    publicKey: hex(secp256k1.getPublicKey(pk, false)),
-    privateKey: (tron ? "" : "0x") + hex(pk),
+    publicKey: hex(uncompressed),
+    ...(includePrivateKey && { privateKey: (tron ? "" : "0x") + hex(key.privateKey) }),
     address: tron
       ? createBase58check(sha256).encode(concatBytes(Uint8Array.of(65), addr))
       : ethereumAddress(addr),
