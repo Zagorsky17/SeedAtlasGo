@@ -1,0 +1,22 @@
+{
+  "name": "seed-atlas",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node build.js"
+  },
+  "type": "module",
+  "dependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "@scure/base": "2.5.1",
+    "@scure/bip32": "2.5.0",
+    "@scure/bip39": "2.5.0",
+    "@scure/btc-signer": "2.5.0",
+    "micro-key-producer": "0.10.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0"
+  }
+}

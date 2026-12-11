@@ -1,0 +1,114 @@
+[
+  {
+    "network": "Bitcoin",
+    "purpose": 44,
+    "index": 0,
+    "address": "1EsRVQKuXy6zyjbARs7Q79J3zpfwydAqYr",
+    "privateHex": "f18aef604c7cfb2448e6353ce48620a7e9a321e72d3a29d32b80725c4dcb2017"
+  },
+  {
+    "network": "Bitcoin",
+    "purpose": 49,
+    "index": 0,
+    "address": "39HpUAkVfc1bxtKs8GGYoLCmWPRr3c63dT",
+    "privateHex": "318b9620a3368946dce47aadee1282bb9e4b56d63fa48fd4291768970bf2322a"
+  },
+  {
+    "network": "Bitcoin",
+    "purpose": 84,
+    "index": 0,
+    "address": "bc1qym0pkql0charamkz575clkng03k4zyrm02dhvc",
+    "privateHex": "28aebff8f9529927eb6efb0ccad2d77fce3f3e0aa5a132a5589ad93da5c0a76c"
+  },
+  {
+    "network": "Bitcoin",
+    "purpose": 86,
+    "index": 0,
+    "address": "bc1pwmlmawvscvaxuylz7yd7280082uf9ldsp7yzsgej9wejahzgey6sr8he6h",
+    "privateHex": "bc100cd1257601f900930e8c55dddf3f4592affdff6ff409b1afe6f927043404"
+  },
+  {
+    "network": "Solana",
+    "purpose": 44,
+    "index": 0,
+    "address": "AajYZJJnT69wqyKQVUzhfhVhkHGaSngEzZzZqm4uaKPG",
+    "privateHex": "7c93101ab2a75a63b50cd385daa4dfa418d5ef475077b12ce8c6a0fe1ac97f33"
+  },
+  {
+    "network": "Ethereum",
+    "purpose": 44,
+    "index": 0,
+    "address": "0x437CB517B5ff34F0624c1A39490432bD77a4AaEF",
+    "privateHex": "40b3f6474c4861fe6bd97d3d8faca75a235cf4338e53b94e490f9068ebe587bf"
+  },
+  {
+    "network": "TRON",
+    "purpose": 44,
+    "index": 0,
+    "address": "TQni9krCVmPSitEiPFgdpTZRD1QjGZJUCK",
+    "privateHex": "a798afc9ba062a90bf6b0a8088ab419f471b69d92298d3dc40db91e9a77404a9"
+  },
+  {
+    "network": "Sui",
+    "purpose": 44,
+    "index": 0,
+    "address": "0xf92ee1e3ced27a405515d0d68a429dd6b72ac9415ffc70f08f1dc4ecdb653a75",
+    "privateHex": "962a17b3e25c1ada4063082ec77ede5a195457c56bbaf96c352fde50e95185bd"
+  },
+  {
+    "network": "Bitcoin",
+    "purpose": 44,
+    "index": 1,
+    "address": "1GvHnSc5SsGuv5TQmzHCUoyDLmtNLepvtw",
+    "privateHex": "d3c7cec465997bdb52f72f0e0a9ef330bfd48ce39040f3659a9e4fb4e476797c"
+  },
+  {
+    "network": "Bitcoin",
+    "purpose": 49,
+    "index": 1,
+    "address": "3NgUCy1xLtJASfM9rHhQucRUsvUhktb2zA",
+    "privateHex": "01c4ba61f9ff7f82739490283d141e2cf7e9553cd9d0ebeaf1351553c2e6dea6"
+  },
+  {
+    "network": "Bitcoin",
+    "purpose": 84,
+    "index": 1,
+    "address": "bc1qxhzd2kvtm6uah4hzldpghzdwh4na93e04gea5a",
+    "privateHex": "526ba6b3c5faae7f7926db1675cb5c626e3f4b9a7df6683b793491faa7e3f810"
+  },
+  {
+    "network": "Bitcoin",
+    "purpose": 86,
+    "index": 1,
+    "address": "bc1p4luvlkz52uv7xdtzx3p9nhs7qujw6tj7lm70uatudzevvj8lzncqux9zt0",
+    "privateHex": "12a04985ff0047a8c124db6a041857414ca53cc426929954b4c33e4a6ce0c6cb"
+  },
+  {
+    "network": "Solana",
+    "purpose": 44,
+    "index": 1,
+    "address": "GNsMF6EPbVmpnFGqd48DeBxP6pevccZEcPyfM4mnKH35",
+    "privateHex": "1081b2ebf8a797b36dc9ee39cfa9124bb8f68d4dc0bf70aba1fe26bb6272d307"
+  },
+  {
+    "network": "Ethereum",
+    "purpose": 44,
+    "index": 1,
+    "address": "0x9265cF739c1CbcE48149B878e299Eb98F191b396",
+    "privateHex": "289216a8e93fa0182d0ae12997432ac0848acc0f5494bcd345755f17c98d4dbf"
+  },
+  {
+    "network": "TRON",
+    "purpose": 44,
+    "index": 1,
+    "address": "TQUYYwYAarpC48dvGWYstc2WgotUEb7MLZ",
+    "privateHex": "0fffca92e747cc8db9dcb4f2c349e531547f3b47eeae717213dc2da17555b634"
+  },
+  {
+    "network": "Sui",
+    "purpose": 44,
+    "index": 1,
+    "address": "0xabebf2a589170e7397bd6c6fdd850bd292a2429bfc5d14c77cb22571e4d29416",
+    "privateHex": "2c7365548cf95baa98cf6e0f2eb47da803617992ae3fe8aa7b9f933939236f77"
+  }
+]
