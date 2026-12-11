@@ -45,6 +45,9 @@ try {
   await page.click("#create");
   await page.fill("#pass", "public integration test");
   await page.click("dialog .primary");
+  assert.match(await page.locator("#error").innerText(), /do not match/);
+  await page.fill("#pass-confirm", "public integration test");
+  await page.click("dialog .primary");
   await page.locator("#reveal").waitFor();
   assert.equal(await page.locator(".word").count(), 0);
   const address = await page.locator(".row summary code").first().innerText();
@@ -55,10 +58,44 @@ try {
       words.map((w) => w.lastChild.textContent).join(" "),
     );
   assert.equal(phrase.split(" ").length, 24);
+  const firstRow = page.locator(".row").first();
+  const privateValue = firstRow.locator(".secret code");
+  await firstRow.locator("summary").first().click();
+  await firstRow.locator(".secret summary").click();
+  await privateValue.waitFor();
+  await firstRow.locator("summary").first().click();
+  await privateValue.waitFor({state:"detached"});
+  await firstRow.locator("summary").first().click();
+  assert.equal(await privateValue.count(),0);
+  await firstRow.locator(".secret summary").click();
+  await privateValue.waitFor();
+  assert.equal(await page.locator("#binary-seed code").count(),0);
+  await page.locator("#binary-seed summary").click();
+  await page.locator("#binary-seed code").waitFor();
+  await page.locator("#binary-seed summary").click();
+  await page.locator("#binary-seed code").waitFor({state:"detached"});
+  await page.locator("#binary-seed summary").click();
+  await page.locator("#binary-seed code").waitFor();
+  await page.click("#reveal");
+  assert.equal(await page.locator(".word, #binary-seed code, .secret code").count(),0);
+  await page.click("#reveal");
+  await firstRow.locator(".secret summary").click();
+  await privateValue.waitFor();
+  await page.evaluate(() => {
+    Object.defineProperty(document,"hidden",{configurable:true,value:true});
+    document.dispatchEvent(new Event("visibilitychange"));
+    delete document.hidden;
+  });
+  assert.equal(await page.locator(".word, #binary-seed code, .secret code").count(),0);
   await page.click("#clear");
   assert.equal(await page.locator(".row").count(), 0);
   await page.click("#restore");
-  await page.fill("#input", phrase);
+  assert.equal(await page.locator("#input").getAttribute("type"),"password");
+  await page.locator("#input").evaluate((input, words) => {
+    const event = new Event("paste", {cancelable:true});
+    Object.defineProperty(event,"clipboardData",{value:{getData:()=>words.replaceAll(" ","\n")}});
+    input.dispatchEvent(event);
+  }, phrase);
   await page.fill("#pass", "public integration test");
   await page.click("dialog .primary");
   await page.locator("#reveal").waitFor();

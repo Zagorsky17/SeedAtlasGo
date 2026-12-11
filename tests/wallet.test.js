@@ -23,8 +23,10 @@ const samples = JSON.parse(
 for (const ref of samples)
   test([ref.network, ref.purpose, ref.index].join(" "), () => {
     const key = derive(wallet.seed, ref.network, ref.index, ref.purpose);
+    const { privateKey, ...publicFields } = key;
+    assert.deepEqual(derive(wallet.seed, ref.network, ref.index, ref.purpose, false), publicFields);
     assert.equal(key.address, ref.address);
-    let privateHex = key.privateKey.replace(/^0x/, "");
+    let privateHex = privateKey.replace(/^0x/, "");
     if (ref.network === "Bitcoin")
       privateHex = hex(WIF().decode(key.privateKey));
     if (ref.network === "Solana") {

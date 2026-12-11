@@ -6,9 +6,9 @@ Seed Atlas shows how one seed phrase produces keys and addresses across cryptocu
 
 ## Open the app
 
-1. Download and extract the entire `Seed-Atlas.zip` archive. Keep `index.html`, the script, the stylesheet and the `assets` folder together.
-2. Double-click `index.html`. The app opens with a public 15-word example and works offline. Select **RU → EN** for English. The BIP-39 words stay in English in either interface language.
-3. To verify the ZIP on macOS, run `shasum -a 256 Seed-Atlas.zip` in the download folder. Compare the result with the checksum your instructor provided through a trusted channel.
+1. Download `Seed-Atlas.zip`. To verify the ZIP on macOS, run `shasum -a 256 Seed-Atlas.zip` in the download folder. Compare the result with the checksum your instructor provided through a trusted channel.
+2. Extract the entire `Seed-Atlas.zip` archive. Keep `index.html`, the script, the stylesheet and the `assets` folder together.
+3. Double-click `index.html`. The app opens with a public 15-word example and works offline. Select **RU → EN** for English. The BIP-39 words stay in English in either interface language.
 
 ## Explore the course example
 
@@ -30,7 +30,7 @@ The path selects a particular key from the seed. In the table, `i` is the row in
 
 ## Create and restore a wallet
 
-1. Use a trusted device and turn off screen sharing. Select **Create wallet**, choose 12, 15, 18, 21 or 24 words, then select **Generate**. The app uses the browser’s cryptographic random number generator.
+1. Use a trusted device and turn off screen sharing. Select **Create wallet**, choose 12, 15, 18, 21 or 24 words and enter the optional passphrase twice if you use one. Select **Generate**. The app uses the browser’s cryptographic random number generator.
 2. Select **Reveal phrase and derivation** and record the words in order. If you set an optional BIP-39 passphrase, preserve its exact spaces and capitalization. Changing the passphrase opens a different wallet.
 3. Record the first address, network, address type and path. Select **Clear session**, then **Restore wallet**. Enter the original words and passphrase, select the same path and compare addresses. Before funding an address, verify recovery in a compatible wallet.
 4. Clear the session when finished. This resets the page state. JavaScript cannot guarantee erasure of every copy from browser memory.
