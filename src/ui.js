@@ -56,8 +56,8 @@ function phraseDetails() {
   <div class="words">${words.map((w, i) => `<button class="word" data-word="${i}" aria-pressed="${selected === i}"><span class="num">${String(i + 1).padStart(2, "0")}</span>${w}</button>`).join("")}</div>
   <div class="analysis"><div class="bitbox">${last ? group.slice(0, 11 - cs.length) + '<span class="check">' + cs + "</span>" : group} → ${parseInt(group, 2)} → ${words[selected]}</div>
   <small>${t("Строка", "Word list row")} ${parseInt(group, 2) + 1} / 2048. ${last ? t("Выделены контрольные биты.", "Checksum bits highlighted.") : t("Индексы считаются с нуля.", "Indices start at zero.")}</small></div>
-  <details class="stage"><summary>${t("Исходные биты и контрольная сумма", "Entropy and checksum")}</summary>${field(t("Энтропия", "Entropy") + " · " + raw.length + " bit", raw)}${field(t("Первые биты SHA-256", "First bits of SHA-256"), cs)}</details>
-  <details class="stage" id="binary-seed"><summary>${t("Двоичный seed", "Binary seed")} · 512 bit</summary><p class="hint">${t("Слова и дополнительная парольная фраза определяют seed. Из seed получают ветки ключей.", "The words and optional passphrase determine the seed. The seed determines the key branches.")}</p></details>`;
+  <details class="stage"><summary>${t("Исходные биты и контрольная сумма", "Entropy and checksum")}</summary>${field(t("Энтропия · двоичная запись", "Entropy · binary") + " · " + raw.length + " bit", raw)}${field(t("Энтропия · шестнадцатеричная запись", "Entropy · hexadecimal") + " · " + raw.length + " bit", hex(wallet.entropy))}${field(t("Первые биты SHA-256", "First bits of SHA-256"), cs)}</details>
+  <details class="stage" id="binary-seed"><summary>${t("Seed · 512 бит", "Seed · 512 bits")}</summary><p class="hint">${t("Слова и дополнительная парольная фраза определяют seed. Из seed получают ветки ключей.", "The words and optional passphrase determine the seed. The seed determines the key branches.")}</p></details>`;
 }
 function phrasePanel() {
   const title = t("Сид-фраза", "Seed phrase");
@@ -147,7 +147,7 @@ function bindPhrase() {
   if (binary) binary.ontoggle = () => {
     binary.querySelector(".kv")?.remove();
     if (binary.open && binary.isConnected && wallet) {
-      binary.insertAdjacentHTML("beforeend", field("PBKDF2-HMAC-SHA512 · 2048 · hex", hex(wallet.seed)));
+      binary.insertAdjacentHTML("beforeend", field(t("Шестнадцатеричная запись (HEX)", "Hexadecimal representation (HEX)") + " · PBKDF2-HMAC-SHA512 · 2048", hex(wallet.seed)));
     }
   };
   listen("reveal", () => {

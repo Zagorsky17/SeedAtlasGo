@@ -12,7 +12,7 @@ Seed Atlas shows how one seed phrase produces keys and addresses across cryptocu
 
 ## Explore the course example
 
-Select **first**. Its 11 bits, `01010111011`, represent 699. With indices starting at zero, that points to row 700 of the English word list. Select the last word to see five highlighted checksum bits. They are calculated from the 160 random bits encoded by this phrase. Expand **Binary seed** to see the 64 bytes used to derive the key branches.
+Select **first**. Its 11 bits, `01010111011`, represent 699. With indices starting at zero, that points to row 700 of the English word list. Select the last word to see five highlighted checksum bits. They are calculated from the 160 random bits encoded by this phrase. Expand **Seed** to see a hexadecimal representation of the 64 bytes used to derive the key branches.
 
 In **Address tree**, expand rows 0 and 1. For Bitcoin Native SegWit, their paths end in `/0/0` and `/0/1`. Select **Show 3 more addresses** to continue the branch. Switch to Legacy and compare the path of the first address. The course phrase is public. Anyone reading the course can spend funds sent to its example addresses.
 
