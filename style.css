@@ -157,6 +157,13 @@ main {
 .card-title {
   justify-content: space-between;
 }
+#example-format {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  font-size: 14px;
+  background-color: #ebf1e8;
+}
 h2,
 h3,
 p {
@@ -259,9 +266,77 @@ textarea {
   resize: vertical;
 }
 .row,
-details.stage {
+details.stage,
+.guide details {
   border-top: 1px solid var(--line);
   padding: 11px 0;
+}
+.guide {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.guide p {
+  margin: 12px 0;
+  max-width: 105ch;
+}
+.guide summary {
+  font-size: 17px;
+  color: var(--ink);
+}
+.guide-path {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+}
+#guide-output {
+  display: contents;
+}
+.guide-result {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  background: #eff4ed;
+  border-radius: 9px;
+  padding: 10px 14px;
+}
+.guide-result strong {
+  color: var(--muted);
+  font-size: 13px;
+}
+.guide-result code:first-of-type {
+  font-size: 18px;
+  font-weight: 700;
+}
+.guide table,
+#guide-output p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.guide table {
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+  border-collapse: collapse;
+}
+.guide th,
+.guide td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.guide thead {
+  background: #eaf2e4;
+  color: var(--ink);
+}
+.guide tr:nth-child(even) {
+  background: #f7f9f4;
+}
+.guide th code,
+.guide td:not(:last-child) code {
+  white-space: nowrap;
+}
+.guide th code {
+  font-weight: 700;
 }
 .row summary {
   display: flex;
@@ -342,7 +417,45 @@ button:disabled {
     display: none;
   }
 }
+@media (max-width: 740px) {
+  .guide-path {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+  .guide tr,
+  .guide td,
+  .guide th {
+    display: block;
+  }
+  .guide tbody tr {
+    padding: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .guide th,
+  .guide td {
+    padding: 2px 0;
+    border: 0;
+  }
+  .guide td::before {
+    content: attr(data-label) " · ";
+    color: var(--muted);
+    font-size: 12px;
+  }
+}
 @media (max-width: 420px) {
+  dialog {
+    padding: 16px;
+    line-height: 1.35;
+  }
+  dialog label,
+  dialog .hint {
+    margin: 10px 0;
+  }
   .word {
     font-size: 12px;
   }
