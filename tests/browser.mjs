@@ -21,6 +21,20 @@ try {
   await page.goto(pathToFileURL(resolve(file)).href);
   await page.locator(".word").first().waitFor();
   assert.equal(await page.locator(".word").count(), 15);
+  const entropy = page.locator(".stage").first();
+  await entropy.locator("summary").click();
+  const [binary, hexadecimal] = await entropy.locator("code").allTextContents();
+  assert.match(binary, /^[01]{160}$/);
+  assert.match(hexadecimal, /^[0-9a-f]{40}$/);
+  assert.equal(
+    Array.from(hexadecimal, (digit) => parseInt(digit, 16).toString(2).padStart(4, "0")).join(""),
+    binary,
+  );
+  assert.deepEqual(await entropy.locator("small").allTextContents(), [
+    "Энтропия · двоичная запись · 160 bit",
+    "Энтропия · шестнадцатеричная запись · 160 bit",
+    "Первые биты SHA-256",
+  ]);
   assert.match(await page.locator(".analysis").innerText(), /699/);
   await page.locator(".word").last().click();
   assert.equal((await page.locator(".check").innerText()).length, 5);
@@ -42,6 +56,11 @@ try {
   assert.ok(await page.locator(".secret code").first().innerText());
   await page.click("#lang");
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  assert.deepEqual(await entropy.locator("small").allTextContents(), [
+    "Entropy · binary · 160 bit",
+    "Entropy · hexadecimal · 160 bit",
+    "First bits of SHA-256",
+  ]);
   await page.click("#create");
   await page.fill("#pass", "public integration test");
   await page.click("dialog .primary");
@@ -77,7 +96,7 @@ try {
   await page.locator("#binary-seed summary").click();
   await page.locator("#binary-seed code").waitFor();
   await page.click("#reveal");
-  assert.equal(await page.locator(".word, #binary-seed code, .secret code").count(),0);
+  assert.equal(await page.locator(".word, .stage code, .secret code").count(),0);
   await page.click("#reveal");
   await firstRow.locator(".secret summary").click();
   await privateValue.waitFor();
@@ -86,7 +105,7 @@ try {
     document.dispatchEvent(new Event("visibilitychange"));
     delete document.hidden;
   });
-  assert.equal(await page.locator(".word, #binary-seed code, .secret code").count(),0);
+  assert.equal(await page.locator(".word, .stage code, .secret code").count(),0);
   await page.click("#clear");
   assert.equal(await page.locator(".row").count(), 0);
   await page.click("#restore");
@@ -104,6 +123,8 @@ try {
     address,
   );
   await page.setViewportSize({ width: 360, height: 720 });
+  await page.click("#reveal");
+  await entropy.locator("summary").click();
   assert.ok(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
