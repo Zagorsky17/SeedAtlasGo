@@ -110,5 +110,59 @@
     "index": 1,
     "address": "0xabebf2a589170e7397bd6c6fdd850bd292a2429bfc5d14c77cb22571e4d29416",
     "privateHex": "2c7365548cf95baa98cf6e0f2eb47da803617992ae3fe8aa7b9f933939236f77"
+  },
+  {
+    "network": "Bitcoin",
+    "electrum": "standard",
+    "index": 0,
+    "path": "m/0/0",
+    "address": "1NNkttn1YvVGdqBW4PR6zvc3Zx3H5owKRf",
+    "privateHex": "e711975a08cbc059362d1ddfed54fe65c7fde31f704101be9778095d5e52679d",
+    "wif": "L4xstkeBfS6RbE6FezmKsHheFqktMMHQMsK7D1Hr5dvFbNhnekHM"
+  },
+  {
+    "network": "Bitcoin",
+    "electrum": "standard",
+    "index": 1,
+    "path": "m/0/1",
+    "address": "18KCZB4y7SKPmTGN2rDQuUsNxyVBX7CAbG",
+    "privateHex": "1e33f62e35c139ff83d649fc125ab2b6cd48362734c562b5345f9df8073e81a7",
+    "wif": "KxERQEvau1865MuqPa1HdhKGMHAgsQJUq5XczC4rijEp7xj56hui"
+  },
+  {
+    "network": "Bitcoin",
+    "electrum": "segwit",
+    "index": 0,
+    "path": "m/0'/0/0",
+    "address": "bc1q3g5tmkmlvxryhh843v4dz026avatc0zzr6h3af",
+    "privateHex": "7349077f02d48ee64fd953fbbc41663ec18aad88e34d7cde05ba30d6ece38e29",
+    "wif": "L15oxP24NMNAXxq5r2aom24pHPtt3Fet8ZutgL155Bad93GSubM2"
+  },
+  {
+    "network": "Bitcoin",
+    "electrum": "segwit",
+    "index": 1,
+    "path": "m/0'/0/1",
+    "address": "bc1q9pzjpjq4nqx5ycnywekcmycqz0wjp2nq604y2n",
+    "privateHex": "e3cf769f51c08e2a62433d3fe2927b14eac3a1b41ac8a570b39d2c8e987613f1",
+    "wif": "L4rYY5QpfN6wJEF4SEKDpcGhTPnCe9zcGs6hiSnhpprZqVywFifN"
+  },
+  {
+    "network": "Litecoin",
+    "purpose": 44,
+    "index": 0,
+    "path": "m/44'/2'/0'/0/0",
+    "address": "LUT7FXN55GB9KXptLqc5c5pr8HsZHgUzmg",
+    "privateHex": "71860a6066cd692b0b55b0354d5550673819009847da88e325ce7c76657d8670",
+    "wif": "T6renDyxBvKCCaRnHZmDaConkBd9uQT6KsQV7q58AUxUUNcWCyTY"
+  },
+  {
+    "network": "Litecoin",
+    "purpose": 44,
+    "index": 1,
+    "path": "m/44'/2'/0'/0/1",
+    "address": "LVf6gKdpGoDnLjsdEWZWd2Eik2pUgFLvuj",
+    "privateHex": "48fe4f5dab88485e8457557ed09c0a1c008e6052e750e689114e985a772d501a",
+    "wif": "T5VsE7bHdQqhwuNpdjTrLYif1dCr68ebvC36yRYmViCQ3xG8WJwY"
   }
 ]

@@ -7,6 +7,8 @@ import {
   derive,
   evm,
   example,
+  examples,
+  wordIndex,
   checksum,
   bits,
   hex,
@@ -19,16 +21,24 @@ const wallet = openWallet(example);
 const samples = JSON.parse(
   readFileSync(new URL("./reference.json", import.meta.url)),
 );
-// Independently generated with Python bip_utils on the public course mnemonic.
+// Python bip_utils, except Litecoin and Electrum (Python embit, plus Electrum test_wallet_vertical.py).
 for (const ref of samples)
-  test([ref.network, ref.purpose, ref.index].join(" "), () => {
-    const key = derive(wallet.seed, ref.network, ref.index, ref.purpose);
+  test([ref.network, ref.electrum ?? ref.purpose, ref.index].join(" "), () => {
+    const type = ref.electrum ?? ref.purpose;
+    const { seed } = ref.electrum ? openWallet(examples[type], "", type) : wallet;
+    const key = derive(seed, ref.network, ref.index, type);
     const { privateKey, ...publicFields } = key;
-    assert.deepEqual(derive(wallet.seed, ref.network, ref.index, ref.purpose, false), publicFields);
+    assert.deepEqual(derive(seed, ref.network, ref.index, type, false), publicFields);
     assert.equal(key.address, ref.address);
+    if (ref.wif) {
+      assert.equal(key.path, ref.path);
+      assert.equal(key.privateKey, ref.wif);
+    }
     let privateHex = privateKey.replace(/^0x/, "");
     if (ref.network === "Bitcoin")
       privateHex = hex(WIF().decode(key.privateKey));
+    if (ref.network === "Litecoin")
+      privateHex = hex(WIF({ wif: 176 }).decode(key.privateKey));
     if (ref.network === "Solana") {
       const bytes = base58.decode(key.privateKey);
       assert.equal(bytes.length, 64);
@@ -83,9 +93,50 @@ test("entropy, checksum and restore", () => {
     openWallet(example, "x").seed,
   );
 });
+test("Electrum versions, passphrase normalization and invalid input", () => {
+  const pass = "   ПАРОЛЬ  Ёж Йога  Café   東京  都  ❤️  ";
+  const words = examples.segwit.toUpperCase().replaceAll(" ", " \n");
+  const result = openWallet(words, pass, "segwit");
+  assert.equal(result.phrase, examples.segwit);
+  assert.equal(hex(result.seed),
+    "faac9ebb14b70e597a161301561ea55527aaf048b15e812a6aaf80774ba125b6d84334bcda1710d0939da320088cd19900eee06ace93302f379e3ae37e22c1b1");
+  assert.throws(() => openWallet(words, "", "standard"), /version/);
+  assert.throws(() => openWallet(words, "  ", "segwit"), /emptyPass/);
+  assert.throws(() => openWallet(words, "\ud800", "segwit"), /unicode/);
+  assert.throws(() => openWallet(example, "", "segwit"), /length/);
+  assert.throws(() => openWallet(examples.standard, "", "other"), /format/);
+  assert.throws(() => openWallet("unknownword ".repeat(12), "", "standard"), /word/);
+  assert.throws(() => derive(result.seed, "Ethereum", 0, "segwit"), /network/);
+  assert.throws(() => generate(24, "standard"), /length/);
+  assert.throws(() => generate(12, "other"), /format/);
+});
+test("Electrum generation skips legacy and BIP-39 phrases with a matching prefix", (ctx) => {
+  const legacy = "shy sick sign silent silly silver simple since sister six size skill";
+  const joint = "abandon ".repeat(11) + "mass";
+  assert.throws(() => openWallet(legacy, "", "standard"), /version/);
+  openWallet(joint);
+  openWallet(joint, "", "standard");
+  const candidates = [legacy, joint, examples.standard];
+  ctx.mock.method(crypto, "getRandomValues", (values) => {
+    values.set(candidates.shift().split(" ").map(wordIndex));
+    return values;
+  });
+  assert.equal(generate(12, "standard"), examples.standard);
+});
+test("generated Electrum phrases restore only under the matching version", () => {
+  for (const [format, prefix] of [["standard", "01"], ["segwit", "100"]]) {
+    const phrase = generate(12, format);
+    const restored = openWallet(phrase, "", format);
+    assert.equal(phrase.split(" ").length, 12);
+    assert.ok(hex(restored.versionHash).startsWith(prefix));
+    assert.equal(restored.prefix, prefix);
+    assert.throws(() => openWallet(phrase), /checksum/);
+  }
+});
 test("randomness unavailable", (ctx) => {
   ctx.mock.method(crypto, "getRandomValues", () => {
     throw Error("unavailable");
   });
   assert.throws(() => generate(24), /unavailable/);
+  assert.throws(() => generate(12, "segwit"), /unavailable/);
 });
