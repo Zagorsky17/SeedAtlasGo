@@ -20,7 +20,7 @@ In **Address tree**, expand rows 0 and 1. For Bitcoin Native SegWit, their paths
 
 Select Bitcoin and Native SegWit. Below the address tree, choose **Address row → #1**. The path is `m/84'/0'/0'/0/1`. The final 1 selects the second receiving address. Switch to Solana and select **#1** again. In `m/44'/501'/1'/0'` the account index changed.
 
-For BIP-39, expand **Coin types in the path** and **Four Bitcoin addresses from one phrase**. The first table compares network branches. The second compares the first address of each Bitcoin branch. Both tables use the current wallet’s seed. Electrum shows the path for the selected Bitcoin wallet version.
+For BIP-39, expand **What the second number in a derivation path means** and **Four Bitcoin addresses from one phrase**. The first table shows which branch the wallet uses for each coin. The second compares the first address of each Bitcoin branch. Both tables use the current wallet’s seed. Electrum shows the path for the selected Bitcoin wallet version.
 
 ## Compare seed phrase formats
 

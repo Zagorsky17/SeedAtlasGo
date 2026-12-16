@@ -36,6 +36,7 @@ try {
   assert.equal(await guideLabel.innerText(), "BIP-84 · Native SegWit · Структура пути по BIP-44");
   assert.deepEqual(await page.locator("#guide-output tbody th").allTextContents(),
     ["m", "84'", "0'", "0'", "0", "0"]);
+  assert.equal(await page.innerText("#coin-guide summary"), "Что означает второе число в пути получения ключа");
   await page.click("#coin-guide summary");
   await coins.first().waitFor();
   assert.deepEqual(await page.locator("#coin-guide tbody td:first-of-type").allTextContents(),
@@ -135,6 +136,7 @@ try {
   assert.equal(await guidePath.innerText(), "m/86'/0'/0'/0/5");
   assert.equal(await guideLabel.innerText(), "BIP-86 · Taproot · BIP-44 path structure");
   await coins.first().waitFor();
+  assert.equal(await page.innerText("#coin-guide summary"), "What the second number in a derivation path means");
   assert.match(await page.innerText("#coin-guide"), /chain ID/);
   assert.deepEqual(await entropy.locator("small").allTextContents(), [
     "Entropy · binary · 160 bit",
